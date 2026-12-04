@@ -14,10 +14,10 @@ export function Settings() {
 
   return (
     <div className="mx-auto max-w-lg p-8">
-      <h1 className="text-2xl font-bold">Settings</h1>
+      <h1 className="text-2xl font-bold">{user ? 'Settings' : 'Sign in'}</h1>
       <p className="mt-1 text-sm text-slate-600">
-        Connect to the GitHub repository that stores your skills. Use a fine-grained token scoped to that repo
-        with <b>Contents: Read and write</b> and <b>Metadata: Read-only</b>.
+        Browsing and copying skills needs no sign-in. To create, edit and delete skills, sign in with a fine-grained
+        GitHub token scoped to the skills repo with <b>Contents: Read and write</b> and <b>Metadata: Read-only</b>.
       </p>
       <form
         className="mt-6 space-y-4"
@@ -56,7 +56,7 @@ export function Settings() {
         {error && <p className="rounded bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {user && !error && <p className="rounded bg-green-50 p-3 text-sm text-green-700">Connected as @{user}.</p>}
         <button disabled={connecting} className="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
-          {connecting ? 'Connecting…' : 'Connect'}
+          {connecting ? 'Signing in…' : user ? 'Reconnect' : 'Sign in'}
         </button>
       </form>
     </div>

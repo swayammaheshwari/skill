@@ -7,6 +7,7 @@ export interface RepoConfig {
 export interface SkillSummary {
   name: string
   path: string // skills/<name>
+  description: string
 }
 
 export interface SkillFile {

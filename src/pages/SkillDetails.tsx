@@ -2,12 +2,13 @@ import { Save, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { CommitDialog } from '../components/CommitDialog'
+import { CopyButton } from '../components/CopyButton'
 import { MarkdownPreview } from '../components/MarkdownPreview'
 import { SkillEditor } from '../components/SkillEditor'
 import { useWorkspace } from '../context/workspace'
 import { deleteSkill } from '../services/skills/deleteSkill'
 import { getSkill } from '../services/skills/getSkill'
-import { skillPath } from '../services/skills/listSkills'
+import { rawSkillUrl, skillPath } from '../services/skills/listSkills'
 import { updateSkill } from '../services/skills/updateSkill'
 import { validateSkill } from '../services/skills/validateSkill'
 import type { SkillFile } from '../types/skill'
@@ -95,6 +96,7 @@ export function SkillDetails({ onChanged }: { onChanged: () => void }) {
           </div>
         </div>
         <div className="flex gap-2">
+          <CopyButton label="Copy URL" text={rawSkillUrl(config, name)} />
           <button onClick={remove} disabled={busy || !skill} className="flex items-center gap-1 rounded px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 disabled:opacity-50">
             <Trash2 size={14} /> Delete
           </button>

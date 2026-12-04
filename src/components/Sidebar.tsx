@@ -1,5 +1,5 @@
-import { BookOpen, LogOut, Plus, Settings as SettingsIcon } from 'lucide-react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { Plus, Settings as SettingsIcon } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 import { useWorkspace } from '../context/workspace'
 import type { SkillSummary } from '../types/skill'
 
@@ -9,9 +9,9 @@ interface Props {
   onCreate: () => void
 }
 
+/** Shown only to signed-in users: quick switcher plus create / settings. */
 export function Sidebar({ skills, loading, onCreate }: Props) {
-  const { user, config, confirmDiscard, logout } = useWorkspace()
-  const navigate = useNavigate()
+  const { config, confirmDiscard } = useWorkspace()
   const guard = (e: React.MouseEvent) => {
     if (!confirmDiscard()) e.preventDefault()
   }
@@ -19,13 +19,8 @@ export function Sidebar({ skills, loading, onCreate }: Props) {
     `block truncate rounded px-3 py-1.5 text-sm ${isActive ? 'bg-indigo-100 font-medium text-indigo-800' : 'text-slate-700 hover:bg-slate-100'}`
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
-      <NavLink to="/" onClick={guard} className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 font-semibold">
-        <BookOpen size={18} /> Skill Studio
-      </NavLink>
-      <div className="px-4 py-2 text-xs text-slate-500">
-        {user ? `@${user} · ${config.owner}/${config.repo}` : 'Not connected'}
-      </div>
+    <aside className="flex h-full w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
+      <div className="px-4 pt-3 text-xs text-slate-500">{config.owner}/{config.repo} · {config.branch}</div>
       <div className="flex items-center justify-between px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
         Your skills
         <button onClick={onCreate} title="New skill" className="rounded p-1 hover:bg-slate-100">
@@ -41,21 +36,10 @@ export function Sidebar({ skills, loading, onCreate }: Props) {
           </NavLink>
         ))}
       </nav>
-      <div className="space-y-0.5 border-t border-slate-200 p-2">
+      <div className="border-t border-slate-200 p-2">
         <NavLink to="/settings" onClick={guard} className={link}>
           <span className="flex items-center gap-2"><SettingsIcon size={14} /> Settings</span>
         </NavLink>
-        <button
-          onClick={() => {
-            if (confirmDiscard()) {
-              logout()
-              navigate('/settings')
-            }
-          }}
-          className="flex w-full items-center gap-2 rounded px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
-        >
-          <LogOut size={14} /> Log out
-        </button>
       </div>
     </aside>
   )

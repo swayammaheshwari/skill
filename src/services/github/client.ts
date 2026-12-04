@@ -23,7 +23,7 @@ function classify(status: number): GitHubErrorKind {
 
 const FRIENDLY: Record<GitHubErrorKind, string> = {
   auth: 'Token rejected. Check that it is valid and not expired.',
-  forbidden: 'Access denied or rate-limited. The token needs Contents: Read and write on this repo.',
+  forbidden: 'Access denied or rate-limited. Try again later, or sign in with a token for a higher limit.',
   not_found: 'Not found. Check owner/repo/branch and that the token can access this repo.',
   conflict: 'The file changed remotely (or already exists). Reload and try again.',
   other: 'GitHub request failed.',
@@ -38,7 +38,7 @@ export async function githubFetch<T>(
     method: init.method ?? 'GET',
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       'X-GitHub-Api-Version': '2022-11-28',
       ...(init.body ? { 'Content-Type': 'application/json' } : {}),
     },
